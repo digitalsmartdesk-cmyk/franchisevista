@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout
-  title="Franchisee Lead Generation for Brands | FranchiseVista"
+  title="Franchise Growth & Franchisee Recruitment | FranchiseVista"
   description="We generate, qualify and close franchisees for your brand. A ₹500 token per valid lead and a success fee only when a franchise agreement is signed."
   currentPage="for-brands"
 >
@@ -205,8 +205,8 @@ const base = import.meta.env.BASE_URL;
         <h2 id="form-h">Tell us about your brand.</h2>
         <p class="lead">Share a few details and we will call you back to plan your launch.</p>
         <p class="cta-meta">
-          <a href="tel:+919667395517">+91 96673 95517</a>
-          <a href="mailto:franchisevista@growthoriginator.in">franchisevista@growthoriginator.in</a>
+          <a href="tel:+916395654707">+91 63956 54707</a>
+          <a href="mailto:franchisevista@growthoriginator.com">franchisevista@growthoriginator.com</a>
         </p>
       </div>
       <div class="card formcard">
@@ -217,6 +217,11 @@ const base = import.meta.env.BASE_URL;
           <div><h3>Thanks, we have your details</h3><p>We will contact you shortly to plan your launch.</p></div>
         </div>
         <form class="form" id="partner-form" novalidate>
+          <input type="hidden" name="_subject" value="New brand partnership enquiry — FranchiseVista">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <p class="form-alert" id="partner-send-error" role="alert" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span>We couldn't send that just now. Please try again, or call/WhatsApp us directly.</span></p>
           <div class="fld" data-field="brand">
             <label for="f-brand">Brand name <span class="req" aria-hidden="true">*</span></label>
             <input class="in" id="f-brand" name="brand" type="text" placeholder="Your brand" autocomplete="organization" aria-required="true" aria-invalid="false" aria-describedby="e-brand">
@@ -284,7 +289,7 @@ const base = import.meta.env.BASE_URL;
     const form = document.getElementById(formId);
     const okEl = document.getElementById(okId);
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errors = {};
       const PHONE = /^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
@@ -311,9 +316,26 @@ const base = import.meta.env.BASE_URL;
         if (errEl) errEl.querySelector('span').textContent = msg;
         input?.setAttribute('aria-invalid', 'true');
       });
-      if (Object.keys(errors).length === 0) {
+      if (Object.keys(errors).length > 0) return;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const errorBanner = document.getElementById('partner-send-error');
+      errorBanner?.setAttribute('hidden', '');
+      const prevLabel = submitBtn?.textContent;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/franchisevista@growthoriginator.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error('Request failed');
         form.setAttribute('hidden', '');
         okEl?.removeAttribute('hidden');
+      } catch {
+        errorBanner?.removeAttribute('hidden');
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
       }
     });
   }

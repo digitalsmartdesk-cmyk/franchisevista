@@ -3,9 +3,39 @@ interface Props {
   title: string;
   description: string;
   currentPage?: string;
+  /** Path to a per-page social share image. Defaults to the site-wide OG image. */
+  image?: string;
 }
-const { title, description, currentPage = '' } = Astro.props;
+const { title, description, currentPage = '', image } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const GA_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image ?? `${base}assets/og-image.jpg`, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'FranchiseVista',
+  url: Astro.site?.toString(),
+  logo: new URL(`${base}assets/logo_on_light.webp`, Astro.site).toString(),
+  description: 'Franchise consulting and development: we help brands appoint franchisees and help investors find the right franchise, across India.',
+  email: 'franchisevista@growthoriginator.com',
+  telephone: '+91-63956-54707',
+  sameAs: ['https://facebook.com/franchisevista'],
+  address: [
+    { '@type': 'PostalAddress', streetAddress: 'Ithum, Sector 62', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
+    { '@type': 'PostalAddress', streetAddress: 'Cinnabar Hills', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+    { '@type': 'PostalAddress', streetAddress: 'Raheja Platinum', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+91-63956-54707',
+    contactType: 'customer service',
+    email: 'franchisevista@growthoriginator.com',
+    areaServed: 'IN',
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -14,10 +44,45 @@ const base = import.meta.env.BASE_URL;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={canonicalURL} />
+
+  <link rel="icon" href={`${base}favicon.ico`} sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32x32.png`}>
+  <link rel="icon" type="image/png" sizes="16x16" href={`${base}favicon-16x16.png`}>
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+  <meta name="theme-color" content="#0B2D5B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FranchiseVista">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalURL}>
+  <meta property="og:image" content={ogImageURL}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImageURL}>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href={`${base}styles/global.css`}>
+
+  {GA_ID && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+      <script define:vars={{ GA_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      </script>
+    </>
+  )}
 </head>
 <body>
 <div class="page">
@@ -64,7 +129,7 @@ const base = import.meta.env.BASE_URL;
     <div class="foot-grid">
       <div class="stack">
         <img src={`${base}assets/logo_on_dark.webp`} alt="FranchiseVista" width="180" height="60" loading="lazy">
-        <p>Franchise consulting and lead generation. We help brands appoint franchisees and help investors find the right franchise.</p>
+        <p>Franchise consulting and development. We help brands appoint franchisees and help investors find the right franchise.</p>
       </div>
       <div>
         <h2>Pages</h2>
@@ -80,8 +145,8 @@ const base = import.meta.env.BASE_URL;
       <div>
         <h2>Contact</h2>
         <ul>
-          <li><a href="tel:+919667395517">+91 96673 95517</a></li>
-          <li><a href="mailto:franchisevista@growthoriginator.in">franchisevista@growthoriginator.in</a></li>
+          <li><a href="tel:+916395654707">+91 63956 54707</a></li>
+          <li><a href="mailto:franchisevista@growthoriginator.com">franchisevista@growthoriginator.com</a></li>
         </ul>
       </div>
       <div>
@@ -104,7 +169,7 @@ const base = import.meta.env.BASE_URL;
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919667395517" target="_blank" rel="noopener noreferrer" aria-label="Chat with FranchiseVista on WhatsApp">
+<a class="wa" href="https://wa.me/916395654707" target="_blank" rel="noopener noreferrer" aria-label="Chat with FranchiseVista on WhatsApp">
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
     <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
     <path d="M9 8c-.4 3.4 3.6 7.4 7 7l1-1.6-2.2-1.2-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1L10.2 7z" fill="#fff"/>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://franchisevista.growthoriginator.in/sitemap-index.xml

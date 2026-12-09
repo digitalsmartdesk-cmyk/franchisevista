@@ -25,6 +25,11 @@ const base = import.meta.env.BASE_URL;
 
       <div class="split-main">
         <form class="form" id="contact-form" novalidate aria-label="Contact form">
+          <input type="hidden" name="_subject" value="New website enquiry — FranchiseVista contact form">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <p class="form-alert" id="contact-send-error" role="alert" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span>We couldn't send that just now. Please try again, or call/WhatsApp us using the details alongside this form.</span></p>
           <div class="fld" data-field="name">
             <label for="c-name">Your name <abbr title="required">*</abbr></label>
             <input class="in" id="c-name" name="name" type="text" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="e-name" placeholder="Rahul Sharma">
@@ -70,15 +75,15 @@ const base = import.meta.env.BASE_URL;
           <div class="card contact-det-card">
             <h2 style="font-size:24px;margin-bottom:16px">Contact details</h2>
             <ul class="checks" style="gap:6px;margin-bottom:20px">
-              <li><a class="tlink" href="tel:+919667395517">+91 96673 95517</a></li>
-              <li><a class="tlink" href="mailto:franchisevista@growthoriginator.in" style="white-space:normal;word-break:break-word">franchisevista@growthoriginator.in</a></li>
+              <li><a class="tlink" href="tel:+916395654707">+91 63956 54707</a></li>
+              <li><a class="tlink" href="mailto:franchisevista@growthoriginator.com" style="white-space:normal;word-break:break-word">franchisevista@growthoriginator.com</a></li>
             </ul>
-            <a class="btn btn-wa" href="https://wa.me/919667395517" target="_blank" rel="noopener noreferrer" style="display:flex">
+            <a class="btn btn-wa" href="https://wa.me/916395654707" target="_blank" rel="noopener noreferrer" style="display:flex">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="margin-right:8px">
                 <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
                 <path d="M9 8c-.4 3.4 3.6 7.4 7 7l1-1.6-2.2-1.2-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1L10.2 7z" fill="#fff"/>
               </svg>
-              WhatsApp +91 96673 95517
+              WhatsApp +91 63956 54707
             </a>
           </div>
           <div class="card card-pale notice-pale" style="display:flex;gap:16px;align-items:center">
@@ -127,7 +132,7 @@ const base = import.meta.env.BASE_URL;
     { name: 'email', type: 'email', msg: 'Please enter your email address' },
   ];
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
     fields.forEach(({ name, type, msg }) => {
@@ -152,12 +157,29 @@ const base = import.meta.env.BASE_URL;
       }
     });
 
-    if (Object.keys(errors).length === 0) {
-      form.setAttribute('hidden', '');
-      okEl?.removeAttribute('hidden');
-    } else {
+    if (Object.keys(errors).length > 0) {
       const first = document.querySelector('.has-error .in') as HTMLElement | null;
       first?.focus();
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const errorBanner = document.getElementById('contact-send-error');
+    errorBanner?.setAttribute('hidden', '');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/franchisevista@growthoriginator.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      form.setAttribute('hidden', '');
+      okEl?.removeAttribute('hidden');
+    } catch {
+      errorBanner?.removeAttribute('hidden');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send message'; }
     }
   });
 </script>

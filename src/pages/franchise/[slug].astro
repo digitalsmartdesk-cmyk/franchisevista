@@ -1,13 +1,25 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { sampleBrands } from '../../data/brands';
 
 export function getStaticPaths() {
-  return [{ params: { slug: 'sample-brand' } }];
+  return sampleBrands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
 }
 
-const { slug } = Astro.params;
-const brandName = slug.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const { brand } = Astro.props;
+const brandName = brand.name;
 const base = import.meta.env.BASE_URL;
+
+// Space-required bands shown on the detail page, derived from the same
+// sq-ft bucket used to filter the brand on the "Find a franchise" grid —
+// so this page never shows a size that disagrees with its own listing.
+const SPACE_BY_BAND: Record<string, string> = {
+  u200: 'Under 200 sq ft',
+  '200': '200 – 500 sq ft',
+  '500': '500 – 1,000 sq ft',
+  '1000': 'Above 1,000 sq ft',
+};
+const spaceRequired = SPACE_BY_BAND[brand.sz] ?? brand.size;
 ---
 <Layout
   title={`${brandName} Franchise | FranchiseVista`}
@@ -32,14 +44,15 @@ const base = import.meta.env.BASE_URL;
         </svg>
       </div>
       <div>
-        <span class="eyebrow">Food &amp; Beverage &middot; Sample brand</span>
+        <span class="eyebrow">{brand.cat} &middot; Sample listing</span>
         <h1 id="brand-h1">{brandName}</h1>
-        <p class="lead">A quick-service brand operating across India with a proven supply chain and centralised training programme.</p>
+        <p class="lead">{brand.desc}</p>
+        <p class="note" style="margin-top:4px">This is a placeholder listing used to show how a brand page looks — it is not a live franchise opportunity. <a href={`${base}for-brands`}>Brands can list here</a>.</p>
         <ul class="quick-stats" aria-label="Quick stats">
-          <li><span class="qs-label">Investment from</span><strong>₹10 lakh</strong></li>
-          <li><span class="qs-label">Franchise fee</span><strong>₹2 lakh</strong></li>
-          <li><span class="qs-label">Size from</span><strong>80 sq ft</strong></li>
-          <li><span class="qs-label">Availability</span><strong>Pan-India</strong></li>
+          <li><span class="qs-label">Investment</span><strong>{brand.inv}</strong></li>
+          <li><span class="qs-label">Franchise fee</span><strong>{brand.fee}</strong></li>
+          <li><span class="qs-label">Space required</span><strong>{spaceRequired}</strong></li>
+          <li><span class="qs-label">Availability</span><strong>{brand.where}</strong></li>
         </ul>
       </div>
     </div>
@@ -76,30 +89,14 @@ const base = import.meta.env.BASE_URL;
       </section>
 
       <section class="sec" aria-labelledby="models-h">
-        <h2 id="models-h" class="sec-head">Outlet models</h2>
+        <h2 id="models-h" class="sec-head">Outlet model</h2>
         <div class="grid g3">
           <article class="card">
-            <h3>Kiosk</h3>
+            <h3>{brand.cat}</h3>
             <dl class="facts">
-              <div><dt>Investment</dt><dd>₹8 – 12 lakh</dd></div>
-              <div><dt>Franchise fee</dt><dd>₹2 lakh</dd></div>
-              <div><dt>Space required</dt><dd>80 – 150 sq ft</dd></div>
-            </dl>
-          </article>
-          <article class="card">
-            <h3>Standard</h3>
-            <dl class="facts">
-              <div><dt>Investment</dt><dd>₹15 – 25 lakh</dd></div>
-              <div><dt>Franchise fee</dt><dd>₹3 lakh</dd></div>
-              <div><dt>Space required</dt><dd>300 – 500 sq ft</dd></div>
-            </dl>
-          </article>
-          <article class="card">
-            <h3>Flagship</h3>
-            <dl class="facts">
-              <div><dt>Investment</dt><dd>₹30 – 45 lakh</dd></div>
-              <div><dt>Franchise fee</dt><dd>₹5 lakh</dd></div>
-              <div><dt>Space required</dt><dd>800 – 1,200 sq ft</dd></div>
+              <div><dt>Investment</dt><dd>{brand.inv}</dd></div>
+              <div><dt>Franchise fee</dt><dd>{brand.fee}</dd></div>
+              <div><dt>Space required</dt><dd>{spaceRequired}</dd></div>
             </dl>
           </article>
         </div>
@@ -127,6 +124,12 @@ const base = import.meta.env.BASE_URL;
         <h2>Enquire about this franchise</h2>
         <p>Our team will call you within one business day to discuss fit and next steps. We do not share your details with any brand without your consent.</p>
         <form class="form" id="enquiry-form" novalidate>
+          <input type="hidden" name="brand" value={brandName}>
+          <input type="hidden" name="_subject" value={`New franchise enquiry — ${brandName} — FranchiseVista`}>
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <p class="form-alert" id="enquiry-send-error" role="alert" hidden><span>We couldn't send that just now. Please try again, or call/WhatsApp us directly.</span></p>
           <div class="fld">
             <label for="e-name">Your name <abbr title="required">*</abbr></label>
             <input class="in" id="e-name" name="name" type="text" autocomplete="name" required placeholder="Rahul Sharma">
@@ -146,15 +149,6 @@ const base = import.meta.env.BASE_URL;
             <label for="e-city">City <abbr title="required">*</abbr></label>
             <input class="in" id="e-city" name="city" type="text" required placeholder="Delhi">
             <span class="err" id="e-city-err" aria-live="polite"></span>
-          </div>
-          <div class="fld">
-            <label for="e-model">Preferred model</label>
-            <select class="in" id="e-model" name="model">
-              <option value="">Select (optional)</option>
-              <option value="kiosk">Kiosk</option>
-              <option value="standard">Standard</option>
-              <option value="flagship">Flagship</option>
-            </select>
           </div>
           <button class="btn btn-gold" type="submit">Send enquiry</button>
           <p class="form-note">No fee. No obligation. We call you first.</p>
@@ -204,7 +198,7 @@ const base = import.meta.env.BASE_URL;
     { name: 'city', msg: 'Please enter your city' },
   ];
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errors: Record<string, string> = {};
     fields.forEach(({ name, type, msg }) => {
@@ -226,12 +220,29 @@ const base = import.meta.env.BASE_URL;
       }
     });
 
-    if (Object.keys(errors).length === 0) {
-      form.setAttribute('hidden', '');
-      okEl?.removeAttribute('hidden');
-    } else {
+    if (Object.keys(errors).length > 0) {
       const first = document.querySelector('.has-error');
       (first as HTMLElement)?.focus();
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const errorBanner = document.getElementById('enquiry-send-error');
+    errorBanner?.setAttribute('hidden', '');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/franchisevista@growthoriginator.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      form.setAttribute('hidden', '');
+      okEl?.removeAttribute('hidden');
+    } catch {
+      errorBanner?.removeAttribute('hidden');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send enquiry'; }
     }
   });
 </script>
