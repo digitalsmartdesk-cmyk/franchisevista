@@ -199,146 +199,29 @@ const base = import.meta.env.BASE_URL;
 
 <section class="sec" id="partner" aria-labelledby="form-h">
   <div class="wrap">
-    <div class="split split-r" style="align-items:start">
+    <div class="split split-r" style="align-items:center">
       <div class="stack" style="gap:18px">
         <span class="eyebrow">Partner with us</span>
         <h2 id="form-h">Tell us about your brand.</h2>
-        <p class="lead">Share a few details and we will call you back to plan your launch.</p>
+        <p class="lead">Message us on WhatsApp with a few details about your brand, and we will plan your launch from there.</p>
         <p class="cta-meta">
           <a href="tel:+916395654707">+91 63956 54707</a>
           <a href="mailto:franchisevista@growthoriginator.in">franchisevista@growthoriginator.in</a>
         </p>
       </div>
-      <div class="card formcard">
-        <h2>Partner with us</h2>
-        <p class="note" style="margin-bottom:20px">Fields marked * are required.</p>
-        <div id="partner-ok" class="ok" role="status" hidden>
-          <span class="tick"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#0B2D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <div><h3>Thanks, we have your details</h3><p>We will contact you shortly to plan your launch.</p></div>
-        </div>
-        <form class="form" id="partner-form" novalidate>
-          <input type="hidden" name="_subject" value="New brand partnership enquiry — FranchiseVista">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <p class="form-alert" id="partner-send-error" role="alert" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span>We couldn't send that just now. Please try again, or call/WhatsApp us directly.</span></p>
-          <div class="fld" data-field="brand">
-            <label for="f-brand">Brand name <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="f-brand" name="brand" type="text" placeholder="Your brand" autocomplete="organization" aria-required="true" aria-invalid="false" aria-describedby="e-brand">
-            <p class="err" id="e-brand"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span></span></p>
-          </div>
-          <div class="fld" data-field="contact">
-            <label for="f-contact">Contact person <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="f-contact" name="contact" type="text" placeholder="Full name" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="e-contact">
-            <p class="err" id="e-contact"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span></span></p>
-          </div>
-          <div class="fld" data-field="phone">
-            <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="f-phone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="e-phone">
-            <p class="err" id="e-phone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span></span></p>
-          </div>
-          <div class="fld" data-field="email">
-            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="f-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" aria-required="true" aria-invalid="false" aria-describedby="e-email">
-            <p class="err" id="e-email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span></span></p>
-          </div>
-          <div class="fld" data-field="city">
-            <label for="f-city">City <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="f-city" name="city" type="text" placeholder="City" autocomplete="address-level2" aria-required="true" aria-invalid="false" aria-describedby="e-city">
-            <p class="err" id="e-city"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg><span></span></p>
-          </div>
-          <div class="fld">
-            <label for="f-range">Investment range <span class="help">(optional)</span></label>
-            <select class="in" id="f-range" name="range">
-              <option value="">Select</option>
-              <option>Under ₹10 lakh</option>
-              <option>₹10 – 25 lakh</option>
-              <option>₹25 – 50 lakh</option>
-              <option>₹50 lakh – 1 crore</option>
-              <option>Above ₹1 crore</option>
-            </select>
-          </div>
-          <div class="fld">
-            <label for="f-fee">Franchise fee <span class="help">(optional)</span></label>
-            <input class="in" id="f-fee" name="fee" type="text" placeholder="₹ 3,00,000">
-          </div>
-          <div class="fld">
-            <label for="f-outlets">Outlets planned <span class="help">(optional)</span></label>
-            <input class="in" id="f-outlets" name="outlets" type="number" placeholder="e.g. 25">
-          </div>
-          <div class="form-foot">
-            <button class="btn btn-gold btn-block" type="submit">Request a call-back</button>
-            <p class="note">We use these details only to contact you about FranchiseVista. See our <a href={`${base}privacy`}>Privacy and Disclaimer</a>.</p>
-          </div>
-        </form>
+      <div class="card formcard" style="text-align:center">
+        <h2 style="margin-bottom:10px">Partner with us</h2>
+        <p class="note" style="margin-bottom:24px">No forms — message us directly and a member of our team will reply.</p>
+        <a class="btn btn-wa btn-block" href="https://wa.me/916395654707" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="margin-right:8px">
+            <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 8c-.4 3.4 3.6 7.4 7 7l1-1.6-2.2-1.2-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1L10.2 7z" fill="#fff"/>
+          </svg>
+          WhatsApp +91 63956 54707
+        </a>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  setupForm('partner-form', 'partner-ok', [
-    { name: 'brand', type: 'text', msg: 'Enter your brand name' },
-    { name: 'contact', type: 'text', msg: 'Enter a contact person' },
-    { name: 'phone', type: 'phone', msg: 'Enter your phone number' },
-    { name: 'email', type: 'email', msg: 'Enter your email address' },
-    { name: 'city', type: 'text', msg: 'Enter your city' },
-  ]);
-
-  function setupForm(formId, okId, fields) {
-    const form = document.getElementById(formId);
-    const okEl = document.getElementById(okId);
-    if (!form) return;
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errors = {};
-      const PHONE = /^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
-      const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      fields.forEach(({ name, type, msg }) => {
-        const v = (form.elements[name]?.value || '').trim();
-        if (!v) errors[name] = msg;
-        else if (type === 'phone' && !PHONE.test(v)) errors[name] = 'Enter a valid 10-digit mobile number';
-        else if (type === 'email' && !EMAIL.test(v)) errors[name] = 'Enter a valid email address';
-      });
-      fields.forEach(({ name }) => {
-        const fld = form.querySelector(`[data-field="${name}"]`);
-        const errEl = form.querySelector(`#e-${name}`);
-        const input = form.elements[name];
-        fld?.classList.remove('has-error');
-        if (errEl) errEl.querySelector('span').textContent = '';
-        input?.setAttribute('aria-invalid', 'false');
-      });
-      Object.entries(errors).forEach(([name, msg]) => {
-        const fld = form.querySelector(`[data-field="${name}"]`);
-        const errEl = form.querySelector(`#e-${name}`);
-        const input = form.elements[name];
-        fld?.classList.add('has-error');
-        if (errEl) errEl.querySelector('span').textContent = msg;
-        input?.setAttribute('aria-invalid', 'true');
-      });
-      if (Object.keys(errors).length > 0) return;
-
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const errorBanner = document.getElementById('partner-send-error');
-      errorBanner?.setAttribute('hidden', '');
-      const prevLabel = submitBtn?.textContent;
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
-
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/franchisevista@growthoriginator.in', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form),
-        });
-        if (!res.ok) throw new Error('Request failed');
-        form.setAttribute('hidden', '');
-        okEl?.removeAttribute('hidden');
-      } catch {
-        errorBanner?.removeAttribute('hidden');
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
-      }
-    });
-  }
-</script>
 
 </Layout>

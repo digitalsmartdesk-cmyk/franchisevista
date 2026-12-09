@@ -1,22 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { sampleBrands } from '../data/brands';
 const base = import.meta.env.BASE_URL;
 
-const realBrands = [
-  { name: 'Samocha', cat: 'Food & Beverage', desc: 'Tea café brand with a takeaway-led Go format and a larger dine-in café format.', lo: 7, hi: 9, inv: '₹7 – 9 lakh+', fee: '₹2.5 – 3.5 lakh', sz: 'u200', size: '100 – 500 sq ft', where: 'Pan-India', href: 'samocha/' },
-  { name: 'Sanjivani', cat: 'Health & Wellness', desc: 'AYUSH wellness and diagnostic centres, including an AYUSH Research Centre format.', lo: 10, hi: 30, inv: '₹10.3 – 30.3 lakh', fee: '₹30,000', sz: '500', size: 'Clinic format', where: 'Delhi, NCR, Haryana, Punjab, Gujarat, Maharashtra', href: 'sanjivani/' },
-  { name: 'Café Franchise Opportunity', cat: 'Food & Beverage', desc: 'Nationally recognised café brand, 555+ outlets across 175+ cities since 2000. Brand identity disclosed to screened enquiries.', lo: 30, hi: 65, inv: '₹30 – 65 lakh', fee: '8% + taxes royalty', sz: '500', size: 'Multiple formats', where: 'Maharashtra, Madhya Pradesh, Karnataka, Tamil Nadu, Kerala', href: 'cafe-1/' },
+// Only confirmed, named franchise opportunities — no placeholder/sample
+// listings. Each brand keeps its own accent colour (pulled from its own
+// landing page) so the three cards read as distinct brands, not a template.
+const brands = [
+  {
+    name: 'Samocha',
+    cat: 'Food & Beverage',
+    desc: 'Tea café brand with a takeaway-led Go format and a larger dine-in café format.',
+    inv: '₹7 – 9 lakh+',
+    fee: '₹2.5 – 3.5 lakh',
+    size: '100 – 500 sq ft',
+    where: 'Pan-India',
+    href: 'samocha/',
+    accent: '#B35E12',
+    dark: '#19140D',
+    pale: '#FBF6EC',
+  },
+  {
+    name: 'Sanjivani',
+    cat: 'Health & Wellness',
+    desc: 'AYUSH wellness and diagnostic centres, including an AYUSH Research Centre format.',
+    inv: '₹10.3 – 30.3 lakh',
+    fee: '₹30,000',
+    size: 'Clinic format',
+    where: 'Delhi, NCR, Haryana, Punjab, Gujarat, Maharashtra',
+    href: 'sanjivani/',
+    accent: '#1F6B2E',
+    dark: '#0E1A10',
+    pale: '#FBF8F0',
+  },
+  {
+    name: 'Café Franchise Opportunity',
+    cat: 'Food & Beverage',
+    desc: 'Nationally recognised café brand, 555+ outlets across 175+ cities since 2000. Brand identity disclosed to screened enquiries.',
+    inv: '₹30 – 65 lakh',
+    fee: '8% + taxes royalty',
+    size: 'Multiple formats',
+    where: 'Maharashtra, Madhya Pradesh, Karnataka, Tamil Nadu, Kerala',
+    href: 'cafe-1/',
+    accent: '#8A4A12',
+    dark: '#2B1A12',
+    pale: '#FBF3E7',
+  },
 ];
-
-// Sample listings link to their own generated page (franchise/<slug>/) so the
-// figures an investor sees after clicking "Enquire" always match the card.
-const sampleBrandCards = sampleBrands.map((b) => ({ ...b, href: `franchise/${b.slug}/`, sample: true }));
-const allBrands = [...realBrands, ...sampleBrandCards];
 ---
 <Layout
   title="Find a Franchise in India | Compare Brands | FranchiseVista"
-  description="Browse franchise brands by category, investment range, city and outlet size, then enquire. Figures are indicative and set by each brand."
+  description="Browse our confirmed franchise opportunities by category and investment level, then message us on WhatsApp. Figures are indicative and set by each brand."
   currentPage="find"
 >
 
@@ -25,67 +58,36 @@ const allBrands = [...realBrands, ...sampleBrandCards];
     <div class="hero-in">
       <span class="eyebrow">Find a franchise</span>
       <h1 id="h1">Find the right franchise.</h1>
-      <p class="lead">Compare brands by category and investment level, then enquire.</p>
+      <p class="lead">Confirmed franchise opportunities, compared side by side.</p>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <form class="card filter" id="filter-form" aria-label="Filter franchises" novalidate>
-    <div class="filter-grid">
-      <div class="fld">
-        <label for="f-cat">Category</label>
-        <select class="in" id="f-cat" name="cat">
-          <option value="">All</option>
-          <option value="Food &amp; Beverage">Food &amp; Beverage</option>
-          <option value="Retail">Retail</option>
-          <option value="Education">Education</option>
-          <option value="Health &amp; Wellness">Health &amp; Wellness</option>
-          <option value="Services">Services</option>
-          <option value="Fitness">Fitness</option>
-        </select>
-      </div>
-      <div class="fld">
-        <label for="f-inv">Investment range</label>
-        <select class="in" id="f-inv" name="inv">
-          <option value="">All</option>
-          <option value="u10">Under ₹10 lakh</option>
-          <option value="10">₹10 – 25 lakh</option>
-          <option value="25">₹25 – 50 lakh</option>
-          <option value="50">Above ₹50 lakh</option>
-        </select>
-      </div>
-      <div class="fld">
-        <label for="f-where">City or state</label>
-        <input class="in" id="f-where" name="where" type="text" placeholder="e.g. Mumbai or Karnataka">
-      </div>
-      <div class="fld">
-        <label for="f-size">Outlet size</label>
-        <select class="in" id="f-size" name="size">
-          <option value="">All</option>
-          <option value="u200">Under 200 sq ft</option>
-          <option value="200">200 – 500 sq ft</option>
-          <option value="500">500 – 1,000 sq ft</option>
-          <option value="1000">Above 1,000 sq ft</option>
-        </select>
-      </div>
-      <button class="btn btn-line" id="filter-reset" type="button">Reset</button>
-    </div>
-  </form>
-</div>
-
-<section class="sec" style="padding-top:48px" aria-labelledby="res-h">
+<section class="sec" aria-labelledby="res-h">
   <div class="wrap">
     <div class="count">
-      <h2 id="res-h" style="font-size:22px"><span id="count-text">Showing 15 brands</span></h2>
+      <h2 id="res-h" class="sr">Franchise opportunities</h2>
       <span class="note">Figures are indicative, exclude GST and are set by each brand.</span>
     </div>
-    <div class="grid g3" id="brand-grid"></div>
-    <div class="card empty" id="empty-state" hidden>
-      <img class="ico" src={`${base}assets/icon_find.webp`} alt="" width="64" height="64" loading="lazy">
-      <h3>No brands match these filters</h3>
-      <p>Try a wider investment range or clear the city.</p>
-      <button class="btn btn-navy btn-sm" id="empty-reset" type="button">Clear filters</button>
+    <div class="grid g3">
+      {brands.map((b) => (
+        <article class="card bcard brand-card" style={`--accent:${b.accent};--dark:${b.dark};--pale:${b.pale}`}>
+          <div class="bc-top">
+            <div class="tile" role="img" aria-label={`${b.name} logo tile`}>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke={b.accent} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
+            </div>
+            <span class="chip">{b.cat}</span>
+          </div>
+          <h3>{b.name}</h3>
+          <p class="note">{b.desc}</p>
+          <p class="note">{b.where} &middot; {b.size}</p>
+          <dl class="facts">
+            <div><dt>Investment</dt><dd>{b.inv}</dd></div>
+            <div><dt>Franchise fee</dt><dd>{b.fee}</dd></div>
+          </dl>
+          <a class="btn btn-sm brand-cta" href={`${base}${b.href}`}>View franchise details<span class="sr"> about {b.name}</span></a>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -94,9 +96,8 @@ const allBrands = [...realBrands, ...sampleBrandCards];
   <div class="wrap">
     <div class="cta-in">
       <h2 id="cta-h">Not sure which franchise fits?</h2>
-      <p class="lead">Tell us your budget and location and we will suggest brands to look at.</p>
+      <p class="lead">Message us on WhatsApp with your budget and location and we will suggest brands to look at.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href={`${base}contact`}>Talk to us</a>
         <a class="btn btn-wa" href="https://wa.me/916395654707" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
       </div>
       <p class="cta-meta">
@@ -107,74 +108,12 @@ const allBrands = [...realBrands, ...sampleBrandCards];
   </div>
 </section>
 
-<script define:vars={{ ALL: allBrands, BASE: base }}>
-  const BANDS = {u10:[0,10],'10':[10,25],'25':[25,50],'50':[50,1e9]};
-  const TILE_SVG = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>`;
-
-  const grid = document.getElementById('brand-grid');
-  const countText = document.getElementById('count-text');
-  const emptyState = document.getElementById('empty-state');
-  const catEl = document.getElementById('f-cat');
-  const invEl = document.getElementById('f-inv');
-  const whereEl = document.getElementById('f-where');
-  const sizeEl = document.getElementById('f-size');
-
-  function renderCard(c) {
-    return `<article class="card bcard">
-      <div class="bc-top">
-        <div class="tile" role="img" aria-label="Sample brand logo tile">${TILE_SVG}</div>
-        <span class="chip">${c.cat}</span>
-        ${c.sample ? '<span class="chip chip-sample">Sample listing</span>' : ''}
-      </div>
-      <h3>${c.name}</h3>
-      <p class="note">${c.desc}</p>
-      <p class="note">${c.where} &middot; ${c.size}</p>
-      <dl class="facts">
-        <div><dt>Investment</dt><dd>${c.inv}</dd></div>
-        <div><dt>Franchise fee</dt><dd>${c.fee}</dd></div>
-      </dl>
-      <a class="btn btn-navy btn-sm" href="${BASE}${c.href}">Enquire<span class="sr"> about ${c.name}</span></a>
-    </article>`;
-  }
-
-  function applyFilters() {
-    const cat = catEl?.value || '';
-    const inv = invEl?.value || '';
-    const size = sizeEl?.value || '';
-    const q = (whereEl?.value || '').trim().toLowerCase();
-
-    const list = ALL.filter(c => {
-      if (cat && c.cat !== cat) return false;
-      if (inv) { const b = BANDS[inv]; if (!(c.lo < b[1] && c.hi >= b[0])) return false; }
-      if (size && c.sz !== size) return false;
-      if (q && !(c.where.toLowerCase().includes(q) || c.where === 'Pan-India')) return false;
-      return true;
-    });
-
-    if (grid) grid.innerHTML = list.map(renderCard).join('');
-    if (countText) countText.textContent = list.length === 1 ? 'Showing 1 brand' : `Showing ${list.length} brands`;
-    if (emptyState) {
-      list.length === 0 ? emptyState.removeAttribute('hidden') : emptyState.setAttribute('hidden', '');
-    }
-  }
-
-  function resetFilters() {
-    if (catEl) catEl.value = '';
-    if (invEl) invEl.value = '';
-    if (whereEl) whereEl.value = '';
-    if (sizeEl) sizeEl.value = '';
-    applyFilters();
-  }
-
-  catEl?.addEventListener('change', applyFilters);
-  invEl?.addEventListener('change', applyFilters);
-  sizeEl?.addEventListener('change', applyFilters);
-  whereEl?.addEventListener('input', applyFilters);
-  document.getElementById('filter-reset')?.addEventListener('click', resetFilters);
-  document.getElementById('empty-reset')?.addEventListener('click', resetFilters);
-  document.getElementById('filter-form')?.addEventListener('submit', e => e.preventDefault());
-
-  applyFilters();
-</script>
+<style>
+  .brand-card { border-top: 4px solid var(--accent); }
+  .brand-card .tile { background: var(--dark); }
+  .brand-card .chip { background: var(--pale); color: var(--dark); }
+  .brand-cta { background: var(--accent); color: #fff; }
+  .brand-cta:hover { filter: brightness(0.92); }
+</style>
 
 </Layout>

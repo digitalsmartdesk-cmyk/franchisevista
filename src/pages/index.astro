@@ -1,6 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL;
+
+// Only confirmed, named franchise opportunities — no placeholder/sample
+// listings. Each brand keeps its own accent colour (pulled from its own
+// landing page) so the cards read as distinct brands, not a template.
+const featuredBrands = [
+  { name: 'Samocha', cat: 'Food & Beverage', inv: '₹7 – 9 lakh+', fee: '₹2.5 – 3.5 lakh', href: 'samocha/', accent: '#B35E12', dark: '#19140D', pale: '#FBF6EC' },
+  { name: 'Sanjivani', cat: 'Health & Wellness', inv: '₹10.3 – 30.3 lakh', fee: '₹30,000', href: 'sanjivani/', accent: '#1F6B2E', dark: '#0E1A10', pale: '#FBF8F0' },
+  { name: 'Café Franchise Opportunity', cat: 'Food & Beverage', inv: '₹30 – 65 lakh', fee: '8% + taxes royalty', href: 'cafe-1/', accent: '#8A4A12', dark: '#2B1A12', pale: '#FBF3E7' },
+];
 ---
 <Layout
   title="FranchiseVista | Franchise Consulting and Development in India"
@@ -112,81 +121,37 @@ const base = import.meta.env.BASE_URL;
 
 <section class="sec" aria-labelledby="feat-h">
   <div class="wrap">
-    <div class="car-head">
-      <div class="sec-head">
-        <span class="eyebrow">Featured brands</span>
-        <h2 id="feat-h">See how brands appear to investors</h2>
-        <p class="lead">Sample cards show how a listing looks. Figures are indicative and set by each brand.</p>
-      </div>
-      <div class="car-ctl">
-        <button class="car-btn" id="car-prev" type="button" aria-label="Previous brands" disabled>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button class="car-btn" id="car-next" type="button" aria-label="Next brands">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
+    <div class="sec-head">
+      <span class="eyebrow">Featured brands</span>
+      <h2 id="feat-h">Confirmed franchise opportunities</h2>
+      <p class="lead">Figures are indicative and set by each brand.</p>
     </div>
-    <div class="car" role="region" aria-label="Featured sample brands" tabindex="0">
-      <div class="car-track" id="car-track">
-        <article class="card bcard">
+    <div class="grid g3">
+      {featuredBrands.map((b) => (
+        <article class="card bcard brand-card" style={`--accent:${b.accent};--dark:${b.dark};--pale:${b.pale}`}>
           <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Food &amp; Beverage</span><span class="chip chip-sample">Sample listing</span>
+            <div class="tile" role="img" aria-label={`${b.name} logo tile`}>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke={b.accent} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
+            </div>
+            <span class="chip">{b.cat}</span>
           </div>
-          <h3>Sample Brand A</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹10 – 15 lakh</dd></div><div><dt>Franchise fee</dt><dd>₹2 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-a`}>Enquire<span class="sr"> about Sample Brand A</span></a>
+          <h3>{b.name}</h3>
+          <dl class="facts"><div><dt>Investment</dt><dd>{b.inv}</dd></div><div><dt>Franchise fee</dt><dd>{b.fee}</dd></div></dl>
+          <a class="btn btn-sm brand-cta" href={`${base}${b.href}`}>View franchise details<span class="sr"> about {b.name}</span></a>
         </article>
-        <article class="card bcard">
-          <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Retail</span><span class="chip chip-sample">Sample listing</span>
-          </div>
-          <h3>Sample Brand B</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹20 – 30 lakh</dd></div><div><dt>Franchise fee</dt><dd>₹3.2 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-b`}>Enquire<span class="sr"> about Sample Brand B</span></a>
-        </article>
-        <article class="card bcard">
-          <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Education</span><span class="chip chip-sample">Sample listing</span>
-          </div>
-          <h3>Sample Brand C</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹8 – 12 lakh</dd></div><div><dt>Franchise fee</dt><dd>₹1.5 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-c`}>Enquire<span class="sr"> about Sample Brand C</span></a>
-        </article>
-        <article class="card bcard">
-          <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Health &amp; Wellness</span><span class="chip chip-sample">Sample listing</span>
-          </div>
-          <h3>Sample Brand D</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹25 – 40 lakh</dd></div><div><dt>Franchise fee</dt><dd>₹5 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-d`}>Enquire<span class="sr"> about Sample Brand D</span></a>
-        </article>
-        <article class="card bcard">
-          <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Services</span><span class="chip chip-sample">Sample listing</span>
-          </div>
-          <h3>Sample Brand E</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹5 – 8 lakh</dd></div><div><dt>Franchise fee</dt><dd>₹1 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-e`}>Enquire<span class="sr"> about Sample Brand E</span></a>
-        </article>
-        <article class="card bcard">
-          <div class="bc-top">
-            <div class="tile" role="img" aria-label="Sample brand logo tile"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F5A000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></div>
-            <span class="chip">Fitness</span><span class="chip chip-sample">Sample listing</span>
-          </div>
-          <h3>Sample Brand F</h3>
-          <dl class="facts"><div><dt>Investment</dt><dd>₹35 lakh – 1 crore</dd></div><div><dt>Franchise fee</dt><dd>₹7.5 lakh</dd></div></dl>
-          <a class="btn btn-navy btn-sm" href={`${base}franchise/sample-brand-f`}>Enquire<span class="sr"> about Sample Brand F</span></a>
-        </article>
-      </div>
+      ))}
     </div>
+    <p class="note" style="margin-top:24px"><a href={`${base}find-a-franchise`}>See all franchise opportunities →</a></p>
   </div>
 </section>
+
+<style>
+  .brand-card { border-top: 4px solid var(--accent); }
+  .brand-card .tile { background: var(--dark); }
+  .brand-card .chip { background: var(--pale); color: var(--dark); }
+  .brand-cta { background: var(--accent); color: #fff; }
+  .brand-cta:hover { filter: brightness(0.92); }
+</style>
 
 <section class="sec bg-soft" aria-labelledby="qual-h">
   <div class="wrap">
@@ -244,23 +209,5 @@ const base = import.meta.env.BASE_URL;
     </div>
   </div>
 </section>
-
-<script>
-  let slide = 0;
-  const track = document.getElementById('car-track');
-  const prevBtn = document.getElementById('car-prev');
-  const nextBtn = document.getElementById('car-next');
-
-  function updateCarousel() {
-    if (!track) return;
-    track.className = 'car-track' + (slide > 0 ? ' s' + slide : '');
-    if (prevBtn) prevBtn.disabled = slide === 0;
-    if (nextBtn) nextBtn.disabled = slide === 2;
-  }
-
-  prevBtn?.addEventListener('click', () => { if (slide > 0) { slide--; updateCarousel(); } });
-  nextBtn?.addEventListener('click', () => { if (slide < 2) { slide++; updateCarousel(); } });
-  updateCarousel();
-</script>
 
 </Layout>
