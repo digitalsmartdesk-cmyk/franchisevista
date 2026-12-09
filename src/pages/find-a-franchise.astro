@@ -65,13 +65,13 @@ const base = import.meta.env.BASE_URL;
 <section class="sec" style="padding-top:48px" aria-labelledby="res-h">
   <div class="wrap">
     <div class="count">
-      <h2 id="res-h" style="font-size:22px"><span id="count-text">Showing 12 sample brands</span></h2>
-      <span class="note">Sample content. Figures are indicative, exclude GST and are set by each brand.</span>
+      <h2 id="res-h" style="font-size:22px"><span id="count-text">Showing 15 brands</span></h2>
+      <span class="note">Figures are indicative, exclude GST and are set by each brand.</span>
     </div>
     <div class="grid g3" id="brand-grid"></div>
     <div class="card empty" id="empty-state" hidden>
       <img class="ico" src={`${base}assets/icon_find.webp`} alt="" width="64" height="64" loading="lazy">
-      <h3>No sample brands match these filters</h3>
+      <h3>No brands match these filters</h3>
       <p>Try a wider investment range or clear the city.</p>
       <button class="btn btn-navy btn-sm" id="empty-reset" type="button">Clear filters</button>
     </div>
@@ -98,6 +98,9 @@ const base = import.meta.env.BASE_URL;
 <script>
   const BASE = import.meta.env.BASE_URL;
   const ALL = [
+    {name:'Samocha',cat:'Food & Beverage',desc:'Tea café brand with a takeaway-led Go format and a larger dine-in café format.',lo:7,hi:9,inv:'₹7 – 9 lakh+',fee:'₹2.5 – 3.5 lakh',sz:'u200',size:'100 – 500 sq ft',where:'Pan-India',href:'samocha/'},
+    {name:'Sanjivani',cat:'Health & Wellness',desc:'AYUSH wellness and diagnostic centres, including an AYUSH Research Centre format.',lo:10,hi:30,inv:'₹10.3 – 30.3 lakh',fee:'₹30,000',sz:'500',size:'Clinic format',where:'Delhi, NCR, Haryana, Punjab, Gujarat, Maharashtra',href:'sanjivani/'},
+    {name:'Café Franchise Opportunity',cat:'Food & Beverage',desc:'Nationally recognised café brand, 555+ outlets across 175+ cities since 2000. Brand identity disclosed to screened enquiries.',lo:30,hi:65,inv:'₹30 – 65 lakh',fee:'8% + taxes royalty',sz:'500',size:'Multiple formats',where:'Maharashtra, Madhya Pradesh, Karnataka, Tamil Nadu, Kerala',href:'cafe-1/'},
     {name:'Sample Brand A',cat:'Food & Beverage',desc:'Quick-service café with a compact menu and a small counter format.',lo:10,hi:15,inv:'₹10 – 15 lakh',fee:'₹2 lakh',sz:'200',size:'200 – 500 sq ft',where:'Pan-India'},
     {name:'Sample Brand B',cat:'Retail',desc:'Lifestyle accessories store for high streets and malls.',lo:20,hi:30,inv:'₹20 – 30 lakh',fee:'₹3.2 lakh',sz:'500',size:'500 – 1,000 sq ft',where:'Delhi NCR, Maharashtra'},
     {name:'Sample Brand C',cat:'Education',desc:'After-school learning centre for primary grades.',lo:8,hi:12,inv:'₹8 – 12 lakh',fee:'₹1.5 lakh',sz:'500',size:'500 – 1,000 sq ft',where:'Pan-India'},
@@ -135,7 +138,7 @@ const base = import.meta.env.BASE_URL;
         <div><dt>Investment</dt><dd>${c.inv}</dd></div>
         <div><dt>Franchise fee</dt><dd>${c.fee}</dd></div>
       </dl>
-      <a class="btn btn-navy btn-sm" href="${BASE}franchise/sample-brand">Enquire<span class="sr"> about ${c.name}</span></a>
+      <a class="btn btn-navy btn-sm" href="${BASE}${c.href || 'franchise/sample-brand'}">Enquire<span class="sr"> about ${c.name}</span></a>
     </article>`;
   }
 
@@ -154,7 +157,7 @@ const base = import.meta.env.BASE_URL;
     });
 
     if (grid) grid.innerHTML = list.map(renderCard).join('');
-    if (countText) countText.textContent = list.length === 1 ? 'Showing 1 sample brand' : `Showing ${list.length} sample brands`;
+    if (countText) countText.textContent = list.length === 1 ? 'Showing 1 brand' : `Showing ${list.length} brands`;
     if (emptyState) {
       list.length === 0 ? emptyState.removeAttribute('hidden') : emptyState.setAttribute('hidden', '');
     }
