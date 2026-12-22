@@ -14,12 +14,15 @@
   .navlink{color:#2B1A12;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;font-size:15px}
   .navlink:hover{color:#8A4A12}
   .cta:hover{background:#B5651D !important}
-  .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+  .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:640px}
   .t th, .t td{padding:16px 18px;text-align:left;font-family:'Inter',sans-serif;font-size:15.5px;border-bottom:1px solid #E6D6C2}
   .t thead th{background:#2B1A12;color:#FBF3E7;font-weight:700}
   .t tbody tr:last-child td{border-bottom:none}
   .t tbody th{background:#F3E8D8;color:#26170E;font-weight:700}
   .step-num{font-family:'Fraunces',serif;font-weight:700;font-size:22px}
+@media (max-width: 760px) {
+  .rgrid { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body>
@@ -69,7 +72,7 @@
       <h2 style="margin:0 0 16px;font-family:'Fraunces',serif;font-weight:700;font-size:32px;color:#2B1A12">A brand built on two decades of scale</h2>
       <p style="font-size:16.5px;line-height:1.7;color:#4A382C;margin:0">Our partner is one of India's most recognised café chains — a consistent, professionally run network built over 25+ years, with a proven playbook that franchise partners step directly into. The brand name is shared with qualified enquiries by FranchiseVista.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:24px">
+    <div class="rgrid" style="display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:24px">
       <div style="background:#F3E8D8;border-radius:16px;padding:26px;text-align:center">
         <div style="width:44px;height:44px;border-radius:12px;background:rgba(138,74,18,0.14);color:#8A4A12;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 21h18"></path><path d="M5 21V9l7-5 7 5v12"></path><path d="M9 21v-6h6v6"></path></svg></div>
         <div style="font-weight:700;font-size:15.5px;color:#2B1A12">National footprint</div>
@@ -95,7 +98,7 @@
         <div style="color:#8A4A12;font-weight:700;font-size:13.5px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:12px">Why franchise with us</div>
         <h2 style="margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:32px;color:#2B1A12">Backed by an established system</h2>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:36px">
+      <div class="rgrid" style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:36px">
 
         <div style="background:#FBF3E7;border-radius:16px;padding:28px">
           <div style="width:46px;height:46px;border-radius:12px;background:rgba(138,74,18,0.14);color:#8A4A12;display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"></path><polyline points="9 12 11 14 15 9"></polyline></svg></div>
@@ -177,7 +180,7 @@
       <div style="color:#8A4A12;font-weight:700;font-size:13.5px;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:12px">How it works</div>
       <h2 style="margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:32px;color:#2B1A12">From enquiry to signing</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:28px">
+    <div class="rgrid" style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:28px">
       <div style="background:#F3E8D8;border-radius:16px;padding:26px">
         <div class="step-num" style="color:#8A4A12;margin-bottom:10px">01</div>
         <div style="font-weight:700;font-size:16px;color:#2B1A12;margin-bottom:6px">Submit your enquiry</div>
