@@ -17,6 +17,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'FranchiseVista',
+  legalName: 'Sanonest Private Limited',
+  taxID: '07ABBCS7402D1ZP',
   url: Astro.site?.toString(),
   logo: new URL(`${base}assets/logo_on_light.webp`, Astro.site).toString(),
   description: 'Franchise consulting and development: we help brands appoint franchisees and help investors find the right franchise, across India.',
@@ -24,6 +26,7 @@ const jsonLd = {
   telephone: '+91-63956-54707',
   sameAs: ['https://facebook.com/franchisevista'],
   address: [
+    { '@type': 'PostalAddress', streetAddress: 'B-11, Ground Floor, Front Portion, Shankar Garden, Near Mandir', addressLocality: 'New Delhi', addressRegion: 'Delhi', postalCode: '110018', addressCountry: 'IN' },
     { '@type': 'PostalAddress', streetAddress: 'Ithum, Sector 62', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
     { '@type': 'PostalAddress', streetAddress: 'Cinnabar Hills', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
     { '@type': 'PostalAddress', streetAddress: 'Raheja Platinum', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
@@ -139,6 +142,7 @@ const jsonLd = {
           <li><a href={`${base}find-a-franchise`}>Find a Franchise</a></li>
           <li><a href={`${base}about`}>About</a></li>
           <li><a href={`${base}contact`}>Contact</a></li>
+          <li><a href={`${base}company`}>Company Information</a></li>
           <li><a href={`${base}privacy`}>Privacy and Disclaimer</a></li>
         </ul>
       </div>
@@ -158,6 +162,7 @@ const jsonLd = {
         </ul>
       </div>
     </div>
+    <p style="font-size:13px;line-height:1.7;margin:28px 0 0">FranchiseVista is operated by <strong>Sanonest Private Limited</strong> · CIN U15100DL2019PTC347276 · GSTIN 07ABBCS7402D1ZP<br>Registered office: B-11, Ground Floor, Front Portion, Shankar Garden, Near Mandir, New Delhi 110018, India</p>
     <div class="foot-bar">
       <p>Franchise investments carry risk. Figures shown are indicative, exclude GST and are set by each brand. Nothing here promises returns, income or success.</p>
       <a class="fb" href="https://facebook.com/franchisevista" target="_blank" rel="noopener noreferrer" aria-label="FranchiseVista on Facebook">
